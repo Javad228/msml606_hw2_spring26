@@ -24,8 +24,20 @@ class HomeWork2:
     #     3   4
 
     def constructBinaryTree(self, input) -> TreeNode:
-        pass
+        print(input)
+        stack = []
+        for i in input:
+            if i in ['+', '-', '*', '/']:
+                right = stack[-1]
+                stack.pop()
+                left = stack[-1]
+                stack.pop()
+                root = TreeNode(i,left, right)
+                stack.append(root)
+            else:
+                stack.append(TreeNode(i))
 
+        return stack[-1]
 
 
     # Problem 2.1: Use pre-order traversal (root, left, right) to generate prefix notation
