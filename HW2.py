@@ -31,7 +31,7 @@ class HomeWork2:
             raise ValueError("Empty postfix expressions")
         for i in input:
             if i in ['+', '-', '*', '/']:
-                if len(stack) <2:
+                if len(stack) <2: # if less than 2 then we can't pop both
                     raise ValueError("Malformed postfix expressions")
                 right = stack[-1]
                 stack.pop()
@@ -162,7 +162,7 @@ class Stack:
         # TODO: implement this using your Stack class
         for i in exp.split():
             if i in ['+', '-', '*', '/']:
-                if self.size() <2:
+                if self.size() <2: # if less than 2 then we can't pop both
                     raise ValueError("Malformed postfix expressions")
                 a = self.pop()
                 b = self.pop()
@@ -186,6 +186,18 @@ class Stack:
 
         return self.pop()
 
+    # Problem 4 check problem4.py
+    # javad@javad-pc:~/MSML606/msml606_hw2_spring26-2/msml606_hw2_spring26$ python3 problem4.py 
+    # Empty postfix expressions PASS
+    # Empty postfix expressions PASS
+    # Malformed postfix expressions (insufficient operands, too many operands) PASS
+    # Malformed postfix expressions (insufficient operands, too many operands) PASS
+    # Malformed postfix expressions (insufficient operands, too many operands) PASS
+    # Malformed postfix expressions (insufficient operands, too many operands) PASS
+    # Division by zero PASS
+    # Invalid tokens (non-numeric operands, unsupported operators) PASS
+    # Invalid tokens (non-numeric operands, unsupported operators) PASS
+    # Negative numbers in the expression PASS
 
 # Main Function. Do not edit the code below
 if __name__ == "__main__":
