@@ -66,7 +66,19 @@ class HomeWork2:
     # treat parentheses as individual elements in the returned list (see output)
 
     def infixNotationPrint(self, head: TreeNode) -> list:
-        pass
+        walk = []
+        if head == None:
+            return []
+        if head.left is not None and head.right is not None:
+            walk.append("(")
+            walk.extend(self.infixNotationPrint(head.left))
+            walk.append(head.val)
+
+            walk.extend(self.infixNotationPrint(head.right))
+            walk.append(")")
+            return walk
+        else:
+            return [head.val]
 
 
     # Problem 2.3: Use post-order traversal (left, right, root) to generate postfix notation.
@@ -75,7 +87,14 @@ class HomeWork2:
     # you can see the examples in p2_traversals.csv
 
     def postfixNotationPrint(self, head: TreeNode) -> list:
-        pass
+        walk = []
+        if head == None:
+            return walk
+        
+        walk.extend(self.postfixNotationPrint(head.left))
+        walk.extend(self.postfixNotationPrint(head.right))
+        walk.append(head.val)
+        return walk
 
 
 class Stack:
