@@ -1,3 +1,5 @@
+# I DIDNT USE AI OR ANY EXTERNAL SOURCES
+
 import csv
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
@@ -24,10 +26,13 @@ class HomeWork2:
     #     3   4
 
     def constructBinaryTree(self, input) -> TreeNode:
-        print(input)
         stack = []
+        if not input or input==[""] or input=="":
+            raise ValueError("Empty postfix expressions")
         for i in input:
             if i in ['+', '-', '*', '/']:
+                if len(stack) <2:
+                    raise ValueError("Malformed postfix expressions")
                 right = stack[-1]
                 stack.pop()
                 left = stack[-1]
@@ -36,7 +41,8 @@ class HomeWork2:
                 stack.append(root)
             else:
                 stack.append(TreeNode(i))
-
+        if len(stack) !=1:
+            raise ValueError("Malformed postfix expressions")
         return stack[-1]
 
 
@@ -108,7 +114,34 @@ class Stack:
 
     def __init__(self):
         # TODO: initialize the stack
-        pass
+        self.st = []
+        self.top = -1 # I need this because I think I am not allowed to use .pop()?
+    
+    def size(self):
+        return 1 + self.top # have to have this because we are not actually removing elements from stack
+    
+
+    def _top(self): # made it a function based on slide 52 lecture 03
+        if self.top <= -1:
+            raise ValueError("problem: stack is empty")
+        return self.st[self.top]
+
+    def push(self,val): # made it a function based on slide 52 lecture 03
+        if self.size() < len(self.st): # because we are not actually removing elements just changing the top variable when popping
+            self.st[self.top+1] = val
+        else:
+            self.st.append(val)
+        self.top +=1
+
+    
+    def pop(self):  # made it a function based on slide 52 lecture 03
+        if self.top <= -1:
+            raise ValueError("problem: stack is empty")
+        ret = self. _top()
+        self.top-=1
+        return ret
+    
+    
 
     # Problem 3: Write code to evaluate a postfix expression using stack and return the integer value
     # Use stack which you implemented above for this problem
@@ -123,9 +156,35 @@ class Stack:
 
     # DO NOT USE EVAL function for evaluating the expression
 
-    def evaluatePostfix(exp: str) -> int:
+    def evaluatePostfix(self,exp: str) -> int:
+        if exp == "":
+            raise ValueError("Empty postfix expressions")
         # TODO: implement this using your Stack class
-        pass
+        for i in exp.split():
+            if i in ['+', '-', '*', '/']:
+                if self.size() <2:
+                    raise ValueError("Malformed postfix expressions")
+                a = self.pop()
+                b = self.pop()
+                if i == '+':
+                    self.push(a+b)
+                elif i == '-':
+                    self.push(b-a)
+                elif i == '*':
+                    self.push(a*b)
+                elif i == '/':
+                    if a == 0:
+                        raise ZeroDivisionError
+                    self.push(int(b/a))
+                else:
+                    raise ValueError("Invalid tokens")
+            else:
+                self.push(int(i))
+
+        if self.size() != 1:
+            raise ValueError("Malformed postfix expressions")
+
+        return self.pop()
 
 
 # Main Function. Do not edit the code below
